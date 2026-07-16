@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  REFERENCE manifest for Phase 1.
+
+  Android Studio generates its own AndroidManifest.xml when you create the
+  project. Don't blindly overwrite that file — instead copy the two marked
+  pieces below into the manifest Android Studio made:
+    1. The <service> block (the notification listener)
+    2. Make sure your MainActivity entry matches yours
+
+  The package/application theme lines here are placeholders; keep the ones
+  Android Studio generated for you.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="SpendBar"
+        android:theme="@style/Theme.SpendBar"
+        tools:targetApi="31">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- ===== COPY THIS BLOCK into your real manifest ===== -->
+        <service
+            android:name=".PaymentNotificationListener"
+            android:exported="false"
+            android:label="SpendBar payment reader"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+        <!-- ===== END COPY ===== -->
+
+    </application>
+
+</manifest>
